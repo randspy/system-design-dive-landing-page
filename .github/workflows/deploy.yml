@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  SITE_URL: https://systemdesigndive.com
+  BASE_PATH: /
+
 permissions:
   contents: read
   pages: write
