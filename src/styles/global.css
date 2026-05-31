@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("../assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../assets/fonts/geist-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-custom-black: var(--custom-black);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Sans", "Avenir Next", sans-serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", monospace;
+}
+
+:root {
+  --color-bright-blue-light: #dadff3;
+  --color-bright-blue: #adb7e6;
+  --color-bright-blue-dark: #9aa3c9;
+  --color-dark-navy: #2d3443;
+  --color-navy: #44536a;
+  --color-navy-light: #55647a;
+  --color-charcoal-gray: #4c535d;
+  --color-cool-gray: #b9bec8;
+  --color-cool-gray-light: #e0e2e6;
+  --color-off-white: #fcfcfc;
+  --color-off-white-light: #eeeeee;
+  --color-soft-black: #1e1e1e;
+  --color-soft-orange: #f17463;
+  --color-soft-orange-dark: #e46e5e;
+  --color-soft-orange-light: #ff8474;
+
+  --black-color: var(--color-soft-black);
+  --black-color-light: var(--color-dark-navy);
+  --white-color: #fff;
+  --gray-50-color: oklch(0.97 0.002 250);
+  --gray-100-color: oklch(0.93 0.004 250);
+  --gray-200-color: oklch(0.87 0.006 250);
+  --gray-700-color: oklch(0.45 0.01 250);
+
+  --custom-black: var(--black-color);
+  --background: var(--color-off-white);
+  --foreground: var(--black-color);
+  --card: var(--white-color);
+  --card-foreground: var(--black-color-light);
+  --popover: var(--color-cool-gray-light);
+  --popover-foreground: var(--black-color-light);
+  --primary: var(--color-navy);
+  --primary-foreground: var(--color-off-white);
+  --secondary: var(--color-bright-blue);
+  --secondary-foreground: var(--black-color);
+  --muted: var(--color-cool-gray-light);
+  --muted-foreground: var(--color-charcoal-gray);
+  --accent: var(--color-soft-orange);
+  --accent-secondary: var(--color-soft-orange-dark);
+  --accent-foreground: var(--color-off-white);
+  --border: var(--gray-100-color);
+  --input: var(--gray-100-color);
+  --ring: var(--color-bright-blue);
+  --scrollbar-color: var(--color-navy-light);
+}
+
+.dark {
+  --background: var(--black-color);
+  --foreground: var(--color-off-white-light);
+  --card: var(--black-color);
+  --card-foreground: var(--color-off-white-light);
+  --popover: var(--black-color-light);
+  --popover-foreground: var(--color-off-white-light);
+  --primary: var(--color-bright-blue);
+  --primary-foreground: var(--black-color);
+  --secondary: var(--color-navy);
+  --secondary-foreground: var(--color-off-white-light);
+  --muted: var(--black-color-light);
+  --muted-foreground: var(--color-off-white-light);
+  --accent: var(--color-soft-orange);
+  --accent-secondary: var(--color-soft-orange-light);
+  --accent-foreground: var(--color-off-white-light);
+  --border: var(--gray-700-color);
+  --input: var(--gray-700-color);
+  --ring: var(--color-bright-blue-dark);
+  --scrollbar-color: var(--color-bright-blue-dark);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+* {
+  scrollbar-color: var(--scrollbar-color) var(--background);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+body {
+  min-width: 320px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Geist Sans", "Avenir Next", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.animated-grid-background {
+  --animated-grid-highlight: var(--gray-200-color);
+  color: oklch(0.97 0 0);
+}
+
+.dark .animated-grid-background {
+  --animated-grid-highlight: var(--color-off-white);
+  color: oklch(0.269 0 0);
+}
+
+.animated-grid-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+}
+
+.animated-grid-content {
+  position: relative;
+  min-width: 2400px;
+}
+
+.background-grid-row {
+  display: flex;
+}
+
+.background-grid-block {
+  display: flex;
+  width: 15rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.background-grid-block-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.background-grid-dot {
+  display: flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.background-grid-dot span {
+  display: none;
+}
+
+.background-grid-line {
+  color: inherit;
+  opacity: 0.2;
+}
+
+.dark .background-grid-line {
+  opacity: 0.4;
+}
+
+.background-grid-base-path {
+  opacity: 1;
+}
+
+.background-grid-pulse-path {
+  opacity: 1;
+}
+
+.background-grid-vertical {
+  margin-left: 0.75rem;
+}
+
+.feature-grid::before,
+.feature-grid::after,
+.grid-edge-horizontal,
+.grid-edge-vertical {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  content: "";
+}
+
+.feature-grid::before,
+.feature-grid::after,
+.grid-edge-horizontal {
+  left: -10%;
+  width: 120%;
+  height: 1px;
+  background: linear-gradient(to right, color-mix(in oklch, var(--foreground) 20%, transparent) 50%, transparent 50%);
+  background-size: 5px 1px;
+  mask-image:
+    linear-gradient(to left, var(--background) 90%, transparent),
+    linear-gradient(to right, var(--background) 90%, transparent),
+    linear-gradient(black, black);
+  mask-composite: exclude;
+}
+
+.feature-grid::before {
+  top: 0;
+}
+
+.feature-grid::after {
+  bottom: 0;
+}
+
+.grid-edge-horizontal {
+  bottom: 0;
+}
+
+.grid-edge-vertical {
+  top: -10%;
+  height: 120%;
+  width: 1px;
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 20%, transparent) 50%, transparent 50%);
+  background-size: 1px 5px;
+  mask-image:
+    linear-gradient(to top, var(--background) 90%, transparent),
+    linear-gradient(to bottom, var(--background) 90%, transparent),
+    linear-gradient(black, black);
+  mask-composite: exclude;
+}
+
+.grid-edge-left {
+  left: 0;
+}
+
+.grid-edge-right {
+  right: 0;
+}
+
+@keyframes fade-in-up-heading {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in-up-button {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 80px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up-heading,
+.animate-fade-in-up-paragraph-delay-200,
+.animate-fade-in-up-button,
+.animate-fade-in-up-image {
+  opacity: 0;
+  animation: fade-in-up-heading 0.5s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in-up-heading {
+  animation-delay: 100ms;
+}
+
+.animate-fade-in-up-paragraph-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-fade-in-up-button {
+  animation-name: fade-in-up-button;
+  animation-delay: 500ms;
+}
+
+.animate-fade-in-up-image {
+  animation-delay: 800ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mesh-background::after,
+  .animate-fade-in-up-heading,
+  .animate-fade-in-up-paragraph-delay-200,
+  .animate-fade-in-up-button,
+  .animate-fade-in-up-image {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
